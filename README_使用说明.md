@@ -1,129 +1,65 @@
-# RGB 转 CMYK 一键工具使用说明
+# RGB → CMYK Studio 使用指南
 
-## 设计师怎么用
+[项目首页](./README.md) · [查看分色示例](https://saya-k.github.io/RGB_to_CMYK_Tool/#samples) · [English](./README.en.md)
 
-1. 双击 `打开网页转换CMYK.bat`，也可以双击 `一键转换CMYK.bat`。
-2. 浏览器会自动打开本地网页。
-3. 在 `ICC Profile ICC 简介` 区域选择预设 ICC，默认是 `Coated Fogra39L_300%`。
-4. 在 `Source RGB Profile 源 RGB 配置文件` 区域选择源 RGB，默认是 `sRGB v4 ICC 首选项`。
-5. 渲染意图默认是 `相对比色法`，默认启用抖动，输出格式默认是 `TIFF`。
-6. 如果要使用印刷厂自己的 CMYK ICC，切换到 `Custom Profile 自定义配置文件` 上传 `.icc` 或 `.icm` 文件。
-7. 如果要使用自己的源 RGB ICC，切换到 `Custom sRGB 自定义 sRGB` 上传 `.icc` 或 `.icm` 文件。
-8. 把图片拖到上传区域，或点击上传区域选择图片。
-9. 点击 `生成 CMYK`。
-10. 处理完成后，工具会自动打开 `CMYK_Output` 文件夹。
+## 1. 启动本地工具
 
-## 输出结果在哪里
+安装 Python 3.10 或更高版本，解压整个项目后，双击 **打开网页转换CMYK.bat** 或 **一键转换CMYK.bat**。两个脚本启动同一个工具。首次运行若缺少 Pillow，脚本会尝试联网安装。
 
-- `CMYK_Output`：转换后的 CMYK JPG 图片。
-- `Original_Backup`：自动备份的原图。
-- `Preview_Report`：RGB 与 CMYK 左右对比预览图。
-- `convert_report.csv`：处理报告，可用 Excel 打开。
-- `logs`：运行日志。
+如果未自动启动，在项目根目录执行：
 
-## 支持格式
-
-支持 `JPG`、`JPEG`、`PNG`、`TIFF`、`TIF`、`WebP`。
-
-输出格式可选：
-
-- `TIFF`：默认，推荐印刷使用。
-- `JPG`：文件较小，适合预览和传输。
-- `PNG`：PNG 通常不保存 CMYK，本工具会输出 RGB 预览图。
-
-## ICC 配置文件
-
-网页里已经内置常用预设 ICC 的名称和说明，会显示：
-
-- Standard 标准
-- Region 地区
-- Paper Type 纸张类型
-- TAC 总墨量
-- Paper Class 纸张等级
-
-默认选择 `Coated Fogra39L_300%`。
-
-预设说明不等于 ICC 文件本身。ICC 是专业二进制色彩配置文件，通常需要从印刷厂、官方标准机构或公司已有授权资源获取。
-
-如果要让某个预设真正参与转换，请把对应 `.icc` 或 `.icm` 文件放进：
-
-```text
-profiles/presets/
-```
-
-默认预设 `Coated Fogra39L_300%` 对应文件名：
-
-```text
-Coated_Fogra39L_VIGC_300.icc
-```
-
-本工具已从 ICC Profile Registry 下载 31 个免费 ICC 文件到 `profiles/presets`。下载结果见：
-
-```text
-profiles/presets/ICC_registry_下载结果说明.md
-profiles/presets/icc_registry_download_report.csv
-```
-
-## 源 RGB 配置文件
-
-本工具已从 ICC 官方 sRGB 页面下载 3 个源 RGB ICC 文件到：
-
-```text
-profiles/source_rgb/presets/
-```
-
-默认使用：
-
-```text
-sRGB v4 ICC 首选项
-sRGB_v4_ICC_preference.icc
-```
-
-下载结果见：
-
-```text
-profiles/source_rgb/presets/sRGB_下载结果说明.md
-profiles/source_rgb/presets/srgb_download_report.csv
-```
-
-如果印刷厂提供了自定义 CMYK ICC 文件，也可以直接在网页里上传。
-
-如果没有 ICC 文件，工具会使用通用 CMYK 转换，并在报告和日志中提示：
-
-```text
-未使用印刷厂ICC，仅为通用转换
-```
-
-## 报告怎么看
-
-`convert_report.csv` 会记录：
-
-- 文件名
-- 原始路径
-- 原始颜色模式
-- 是否成功转换
-- 输出路径
-- 是否存在高饱和颜色风险
-- 错误信息
-
-如果“是否存在高饱和颜色风险”显示“需要人工检查”，说明图片里可能有高饱和绿色、蓝色、紫色、荧光黄或橙红色。这类颜色转 CMYK 后可能变灰、变暗或变脏，建议设计师人工确认。
-
-## 注意事项
-
-- 工具不会删除原图。
-- 上传的图片会保存到 `RGB_Input`。
-- 每次运行都会先把原图复制到 `Original_Backup`。
-- 输出文件统一命名为 `原文件名_CMYK.jpg`。
-- 如果某张图片出错，工具会继续处理下一张，错误会写进报告。
-
-## 首次运行前准备
-
-电脑需要安装 Python 3.10 或更高版本。双击 `一键转换CMYK.bat` 时，如果缺少 Pillow，工具会自动尝试安装。
-
-如果自动安装失败，请在联网环境下打开命令提示符，进入本工具文件夹后执行：
-
-```bat
+```sh
 python -m pip install -r requirements.txt
+python src/web_app.py
 ```
 
-安装 Python 时请勾选 `Add Python to PATH`。
+请保留终端窗口，使用它显示的 `http://127.0.0.1:端口/`。端口会变化，不能靠收藏上一次的地址启动。**GitHub Pages 只展示色样与安装说明，不接收图片。**
+
+## 2. 先选一张代表稿试转
+
+1. 在 **Upload Image** 拖入一张含品牌色、渐变或暗部细节的 RGB 图。支持 JPG、JPEG、PNG、TIFF、TIF、WebP。工具会把透明区域铺在白底上。多图一次提交的整个请求限制为 600 MiB，含自定义配置和表单数据。
+2. 在 **ICC Profile** 选择目标印刷条件。有印厂文件时点 **Custom Profile**，选中对应的 CMYK `.icc` 或 `.icm`。
+3. 在 **Source RGB Profile** 指定原稿的 RGB 色彩空间。选用自己的 RGB 文件时点 **Custom sRGB**。程序按这里选择的源配置执行转换，不会根据每张原稿的内嵌配置自动切换。不同源色彩空间请分批处理。
+4. 在 **Output Settings** 选好输出格式。首次建议保留 1×。点击 **Convert RGB to CMYK**。
+5. 检查结果里的 ICC 信息，打开输出文件和预览。确认样稿后，再拖入同一批的其他文件。
+
+## 3. 默认值与调整
+
+| 选项 | 默认值 | 如何判断 |
+| --- | --- | --- |
+| 源 RGB | sRGB v4 ICC Preference | 核对原稿色彩空间，不要把 Adobe RGB 稿件当作 sRGB |
+| 目标 CMYK | Coated Fogra39L_300% | 以印厂、纸张和实际生产条件为准 |
+| 渲染意图 | Relative Colorimetric · 相对比色 | 需要时对照其他意图试转同一张图 |
+| 抖动 | 开启 | 处理渐变时可保留；要比较纯色的通道数值请关闭 |
+| 输出 | TIFF · 1× | 2×、4× 是重采样放大，不会恢复原图中没有的细节 |
+
+默认预设使用 `profiles/source_rgb/presets/sRGB_v4_ICC_preference.icc` 和 `profiles/presets/Coated_Fogra39L_VIGC_300.icc`。预设名称并不保证文件可用。若看到通用转换、缺少源 ICC 或 ICC 加载失败提示，先检查实际文件与色彩空间。
+
+## 4. 找到输出文件
+
+例如导入 `poster.png`，默认生成以下结果。遇到重名时，文件名可能追加编号。
+
+| 路径 | 内容 |
+| --- | --- |
+| `RGB_Input/poster.png` | 导入的原始文件 |
+| `Original_Backup/poster.png` | 转换前的备份 |
+| `CMYK_Output/poster_CMYK.tif` | 默认 CMYK TIFF；也可选 CMYK JPG |
+| `Preview_Report/poster_preview.jpg` | 左侧 RGB 原图，右侧 CMYK 转回屏幕显示的预览 |
+| `convert_report.csv` | 本批次的处理状态、路径、颜色风险和错误信息 |
+| `logs/` | 按运行时间记录的日志 |
+
+**注意**：选择 PNG 时，文件名虽然仍有 `_CMYK`，实际保存的是 RGB 预览。原稿已经是 CMYK 时工具跳过重新分色，请勿用这个流程替换已有 CMYK 图的印刷条件。
+
+## 5. 常见问题
+
+**报告中的“需要人工检查”代表失败吗？**
+不是。这是高饱和颜色筛查，不是精确的色域检测。请检查鲜艳颜色、品牌色和渐变，再按印厂要求打样。
+
+**为什么和在线色样的百分比不完全一样？**
+示例固定使用 sRGB v4 ICC Preference、相对比色、1× 和关闭抖动。更换源配置、目标配置或开启抖动都可能改变结果。示例按 8 位通道值除以 255 后换算为百分比。
+
+**之前的报告在哪里？**
+`convert_report.csv` 每批都会重新写入，跨批留档请先另存。工具目录可能已有示例和历史结果，请按文件名和时间确认本次输出。
+
+**如何结束运行？**
+在终端按 **Ctrl+C**。关闭浏览器标签页不会停止 Python 服务。请保管好导入文件、原稿备份、自定义 ICC 和日志。

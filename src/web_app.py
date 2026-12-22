@@ -54,7 +54,7 @@ INDEX_HTML = r"""<!doctype html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RGB to CMYK Tool</title>
+  <title>RGB → CMYK Studio · Local Print Converter</title>
   <style>
     :root {
       --ink: #061733;
@@ -434,10 +434,10 @@ INDEX_HTML = r"""<!doctype html>
 </head>
 <body>
   <main>
-    <h1>Professional RGB to CMYK Converter For Printing</h1>
+    <h1>RGB → CMYK Studio</h1>
     <p class="lead">
-      Built for professional printing, this local RGB to CMYK converter uses built-in presets or custom ICC profiles
-      to convert images with preview reports and print-ready output.
+      Convert artwork locally with preset or custom ICC profiles. Export CMYK TIFF or JPG files,
+      compare side-by-side previews and review the batch report.
     </p>
     <div class="workspace">
       <div class="card">
