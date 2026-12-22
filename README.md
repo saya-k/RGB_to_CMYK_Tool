@@ -14,7 +14,6 @@
 
 <p align="center">
   <a href="https://saya-k.github.io/RGB_to_CMYK_Tool/convert/"><strong>在线转换 →</strong></a> ·
-  <a href="https://saya-k.github.io/RGB_to_CMYK_Tool/"><strong>交互色样</strong></a> ·
   <a href="https://github.com/saya-k/RGB_to_CMYK_Tool/archive/refs/heads/main.zip"><strong>下载桌面版</strong></a> ·
   <a href="./README_使用说明.md">中文指南</a> ·
   <a href="./README.en.md">English</a> ·
@@ -34,13 +33,13 @@
 | Coated Fogra39L · 300% | 74.9% | 56.9% | 27.8% | 86.7% |
 | Coated Fogra39L · 260% | 72.2% | 53.7% | 23.9% | 87.5% |
 
-使用仓库中的 sRGB v4 ICC Preference、相对比色和关闭抖动的设置实测。数值为 8 位通道换算的百分比，四舍五入到一位小数。**300% / 260% 指配置的总墨量限制，不是这块色样的实际总墨量。** [切换更多色样 →](https://saya-k.github.io/RGB_to_CMYK_Tool/#samples)
+使用仓库中的 sRGB v4 ICC Preference、相对比色和关闭抖动的设置实测。数值为 8 位通道换算的百分比，四舍五入到一位小数。**300% / 260% 指配置的总墨量限制，不是这块色样的实际总墨量。**
 
 ## 快速开始
 
 ### 网页版 · 免安装
 
-1. [选择图片](https://saya-k.github.io/RGB_to_CMYK_Tool/convert/)，指定源 RGB 和目标 CMYK。支持 13 个 RGB、30 个四通道 CMYK 预设，也可选本地 ICC / ICM。
+1. [选择图片](https://saya-k.github.io/RGB_to_CMYK_Tool/convert/)，指定源 RGB 和目标 CMYK。支持 RGB 和四通道 CMYK 预设，也可选本地 ICC / ICM。
 2. 推荐导出 TIFF。每批最多 20 张，单张 ≤ 64 MiB，输出 ≤ 2400 万像素。首次使用会加载约 15 MB 组件及所选预设。
 3. 核对左右预览，逐张下载或打包下载，另存 CSV。整批成品超过 128 MiB 时请逐张下载。刷新页面前请保存结果。
 
@@ -87,6 +86,14 @@ python src/web_app.py
 | `logs/` | 运行日志 |
 
 > **交付前检查**：CSV 会在下一批转换时重写，需要留档请先另存。风险标记只用于筛查，屏幕预览不能代替实物打样。已有 CMYK 图会跳过重新分色，不要用它做 CMYK 到 CMYK 的配置转换。
+
+## 网页版如何更新
+
+GitHub Pages 从本仓库的 **main 分支根目录**发布。把更新推送或合并到 main，等待 Pages 部署完成后刷新[转换器](https://saya-k.github.io/RGB_to_CMYK_Tool/convert/)，无需另传网站。
+
+- 转换逻辑：网页版加载 [桌面版转换模块](./src/convert_rgb_to_cmyk.py)，由 [浏览器适配层](./convert/adapter.py) 连接 Little CMS。
+- 预设与默认值：两个版本共用 [RGB 与输出选项](./src/source_rgb_profiles.py) 和 [CMYK 预设](./src/icc_profiles.py)。新增预设时，连同对应的 ICC 文件一起提交到 profiles 下的预设目录；网页仅支持 RGB 和四通道 CMYK。
+- 桌面界面、系统文件操作和新增依赖不会自动变成网页功能。修改转换接口、增加格式或换引擎时，请同步适配 [convert/](./convert/) 并用同一张稿件验证。
 
 ## 开发与配置
 

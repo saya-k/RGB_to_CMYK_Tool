@@ -39,3 +39,28 @@ def convert(fmt, scale, dither):
         core.save_output_image(result, Path('/result'), fmt, icc)
         core.make_preview(original, result, Path('/preview'), 'RGB / CMYK', icc)
         return [result.width, result.height, risky, original.mode]
+
+
+def shared_settings():
+    """Use the same preset registry and defaults as the desktop UI."""
+    import json
+    import source_rgb_profiles as rgb
+    import icc_profiles as ink
+
+    def options(rows):
+        # Seven-channel CMYKOGV is not a four-channel CMYK destination.
+        return [[row["filename"], row["name"].split("|")[0].strip()]
+                for row in rows if row.get("filename")
+                and row["id"] != "aptec_cmykogv_coated_linearctv_2025"]
+
+    return json.dumps({
+        "source": options(rgb.SOURCE_RGB_PROFILES),
+        "target": options(ink.PRESET_PROFILES),
+        "defaults": {
+            "source": rgb.source_profile_by_id(rgb.DEFAULT_SOURCE_RGB_ID)["filename"],
+            "target": ink.preset_by_id(ink.DEFAULT_PROFILE_ID)["filename"],
+            "intent": rgb.rendering_intent_value(rgb.DEFAULT_RENDERING_INTENT),
+            "fmt": rgb.DEFAULT_OUTPUT_FORMAT,
+            "dither": rgb.DEFAULT_DITHERING,
+        },
+    })

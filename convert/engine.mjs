@@ -2,7 +2,7 @@ import decoder from './runtime/mozjpeg_dec.mjs';
 import {loadPyodide} from './runtime/pyodide.mjs';
 
 async function read(path) {
-  const response = await fetch(new URL(path, import.meta.url));
+  const response = await fetch(new URL(path, import.meta.url), {cache:'no-cache'});
   if (!response.ok) throw Error('加载失败：' + path + ' (' + response.status + ')');
   return new Uint8Array(await response.arrayBuffer());
 }
@@ -55,15 +55,16 @@ async function littleCMS(binary) {
 }
 
 export async function start(get=read) {
-  const [py, cms, core, adapter, jpeg] = await Promise.all([
+  const modules=['convert_rgb_to_cmyk.py','source_rgb_profiles.py','icc_profiles.py'];
+  const [py, cms, sources, adapter, jpeg] = await Promise.all([
     loadPyodide(typeof location === 'undefined' ? {} : {indexURL:new URL('./runtime/',import.meta.url).href})
       .then(async p => {await p.loadPackage('pillow'); return p;}),
     get('color.wasm').then(littleCMS),
-    get('../src/convert_rgb_to_cmyk.py'), get('adapter.py'),
+    Promise.all(modules.map(file => get('../src/'+file))), get('adapter.py'),
     get('runtime/mozjpeg_dec.wasm').then(wasmBinary => decoder({wasmBinary}))
   ]);
   py.FS.mkdir('/app');
-  py.FS.writeFile('/app/convert_rgb_to_cmyk.py',core);
+  modules.forEach((file,i) => py.FS.writeFile('/app/'+file,sources[i]));
   py.globals.set('separate',cms.transform);
   py.globals.set('decode_jpeg', () => {
     const pixels = jpeg.decode(py.FS.readFile('/input'),false);
@@ -73,6 +74,7 @@ export async function start(get=read) {
   py.runPython(new TextDecoder().decode(adapter));
   const convert = py.globals.get('convert');
   return {
+    settings() { return JSON.parse(py.runPython('shared_settings()')); },
     configure(rgb,ink,intent) {
       cms.configure(rgb,ink,intent);
       py.FS.writeFile('/target.icc',ink);

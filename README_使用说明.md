@@ -1,6 +1,6 @@
 # RGB → CMYK Studio 使用指南
 
-[项目首页](./README.md) · [查看分色示例](https://saya-k.github.io/RGB_to_CMYK_Tool/#samples) · [English](./README.en.md)
+[项目首页](./README.md) · [直接转换](https://saya-k.github.io/RGB_to_CMYK_Tool/convert/) · [English](./README.en.md)
 
 ## 免安装：直接在浏览器里转换
 
@@ -21,7 +21,7 @@ python -m pip install -r requirements.txt
 python src/web_app.py
 ```
 
-请保留终端窗口，使用它显示的 `http://127.0.0.1:端口/`。端口会变化，不能靠收藏上一次的地址启动。**GitHub Pages 只展示色样与安装说明，不接收图片。**
+请保留终端窗口，使用它显示的 `http://127.0.0.1:端口/`。端口会变化，不能靠收藏上一次的地址启动。免安装网页版使用固定在线地址，不需要启动本机服务。
 
 ## 2. 先选一张代表稿试转
 
@@ -63,7 +63,7 @@ python src/web_app.py
 **报告中的“需要人工检查”代表失败吗？**
 不是。这是高饱和颜色筛查，不是精确的色域检测。请检查鲜艳颜色、品牌色和渐变，再按印厂要求打样。
 
-**为什么和在线色样的百分比不完全一样？**
+**为什么和 README 示例的百分比不完全一样？**
 示例固定使用 sRGB v4 ICC Preference、相对比色、1× 和关闭抖动。更换源配置、目标配置或开启抖动都可能改变结果。示例按 8 位通道值除以 255 后换算为百分比。
 
 **之前的报告在哪里？**

@@ -2,7 +2,7 @@
 
 **Local, ICC-based batch conversion for print designers.** Use a browser interface on your own computer to convert artwork, compare previews and review a batch report.
 
-[**Convert in browser →**](https://saya-k.github.io/RGB_to_CMYK_Tool/convert/) · [Interactive swatches](https://saya-k.github.io/RGB_to_CMYK_Tool/) · [Download ZIP](https://github.com/saya-k/RGB_to_CMYK_Tool/archive/refs/heads/main.zip) · [简体中文](./README.md)
+[**Convert in browser →**](https://saya-k.github.io/RGB_to_CMYK_Tool/convert/) · [Download ZIP](https://github.com/saya-k/RGB_to_CMYK_Tool/archive/refs/heads/main.zip) · [简体中文](./README.md)
 
 ## Browser edition
 
@@ -39,7 +39,11 @@ Here are the measured channel percentages for RGB `#101828` using sRGB v4 ICC Pr
 | Coated Fogra39L 300% | 74.9% | 56.9% | 27.8% | 86.7% |
 | Coated Fogra39L 260% | 72.2% | 53.7% | 23.9% | 87.5% |
 
-The percentages in the profile names describe ink limits, not the ink coverage of every swatch. The [online guide](https://saya-k.github.io/RGB_to_CMYK_Tool/#samples) shows measured examples.
+The percentages in the profile names describe ink limits, not the ink coverage of every swatch.
+
+## Publishing updates
+
+GitHub Pages serves the root of main. The browser reads the shared conversion code, profile definitions and defaults from src/ and the selected ICC files from profiles/. Commit compatible changes to main and refresh after Pages deploys. Desktop-only UI, dependencies and new file types need separate browser integration in convert/.
 
 ## Desktop output and review
 

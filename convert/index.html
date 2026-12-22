@@ -9,10 +9,10 @@
 <link rel="stylesheet" href="./studio.css">
 </head>
 <body>
-<header><a class="brand" href="../"><i></i> RGB → CMYK Studio</a><a href="../#samples">分色示例</a><a href="https://github.com/saya-k/RGB_to_CMYK_Tool">GitHub ↗</a></header>
+<header><a class="brand" href="./"><i></i> RGB → CMYK Studio</a><a href="https://github.com/saya-k/RGB_to_CMYK_Tool/blob/main/README_使用说明.md">使用指南</a><a href="https://github.com/saya-k/RGB_to_CMYK_Tool">GitHub ↗</a></header>
 <main>
 <div class="intro"><div><small>PRINT TOOLS &nbsp; / &nbsp; ICC COLOR</small><h1>RGB <span>→</span> CMYK</h1></div>
-<p>无需安装 Python。图片和自定义 ICC 只在当前浏览器处理，不上传。<br>首次转换会下载约 15 MB 运行组件及所选预设，请保持页面打开。</p></div>
+<p>无需安装 Python。图片和自定义 ICC 只在当前浏览器处理，不上传。<br>首次打开会加载约 15 MB 运行组件，转换时再加载所选预设，请保持页面打开。</p></div>
 <div class="layout">
 <section class="panel">
 <h2><em>01</em> 选择原稿 <button id="clear" disabled>清空</button></h2>
@@ -21,7 +21,7 @@
 <b aria-hidden="true">＋</b><strong>拖入图片，或点击选择</strong>
 <span>PNG · JPG · TIFF · WebP</span>
 </label>
-<p class="hint">每批最多 20 张。单张 ≤ 64 MiB，放大后不超过 2400 万像素。大图建议使用<a href="../#start">桌面版</a>。</p>
+<p class="hint">每批最多 20 张。单张 ≤ 64 MiB，放大后不超过 2400 万像素。大图建议使用<a href="https://github.com/saya-k/RGB_to_CMYK_Tool/archive/refs/heads/main.zip">桌面版</a>。</p>
 <div id="queue"></div>
 </section>
 <section class="panel">
@@ -40,7 +40,7 @@
 <p class="hint">抖动会加入细微随机噪声。和桌面版逐像素对照时，请两边都关闭抖动，使用相同 ICC、渲染意图和尺寸。</p>
 </fieldset>
 <button id="run" class="primary" disabled>开始转换 →</button>
-<p id="status" role="status">正在读取预设…</p>
+<p id="status" role="status">正在加载转换引擎和最新预设…</p>
 </section>
 </div>
 <section class="panel results" id="results" hidden>
@@ -54,7 +54,7 @@
 <p>两个版本共用转换代码，使用 Little CMS 分色。不同编解码器、版本和随机抖动可能影响个别像素。重要稿件建议先关闭抖动，导出无损 TIFF 对照。网页版不写入原稿目录；需要自动备份或超大批次时可用桌面版。</p>
 </details>
 </main>
-<footer>RGB → CMYK Studio <a href="./NOTICE.txt">组件与许可</a><a href="../">使用指南 ↗</a></footer>
-<script type="module" src="./studio.mjs"></script>
+<footer>RGB → CMYK Studio <a href="./NOTICE.txt">组件与许可</a><a href="https://github.com/saya-k/RGB_to_CMYK_Tool/commits/main/">更新记录 ↗</a></footer>
+<script type="module" src="./studio.mjs?sync=1"></script>
 </body>
 </html>

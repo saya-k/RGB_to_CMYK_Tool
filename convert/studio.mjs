@@ -1,5 +1,5 @@
 const $=id=>document.getElementById(id);
-let worker=null, ready=false, files=[], urls=[];
+let warm=null, worker=null, ready=false, files=[], urls=[];
 function element(tag,text='',cls='') {
   const el=document.createElement(tag);
   el.textContent=text;
@@ -89,7 +89,7 @@ $('run').onclick=()=>{
   const settings=[source,target,$('intent').selectedOptions[0].text,job.scale+'×',job.dither?'抖动开':'抖动关'];
   const rows=[['原稿','原始模式','输出文件','高饱和风险','错误','源配置','目标配置','渲染意图','尺寸','抖动']];
   let ok=0;
-  try { worker=new Worker('./worker.mjs',{type:'module'}); }
+  try { worker=warm || createWorker(); warm=null; }
   catch { return stop('无法启动转换，请用新版浏览器打开 HTTPS 在线版。',true); }
   release();
   draw();
@@ -134,15 +134,38 @@ $('run').onclick=()=>{
   };
   worker.postMessage(job);
 };
+function createWorker() {
+  return new Worker('./worker.mjs?sync=1',{type:'module'});
+}
+
+function loadSettings() {
+  return new Promise((resolve,reject)=>{
+    warm=createWorker();
+    warm.onerror=()=>reject(Error('转换引擎加载失败，请联网刷新页面。'));
+    warm.onmessage=({data})=>{
+      if (data.fatal) return reject(Error(data.fatal));
+      resolve(data.presets);
+    };
+    warm.postMessage({init:true});
+  });
+}
+
 try {
-  const presets=await (await fetch('./presets.json')).json();
+  const presets=await loadSettings();
   for (const key of ['source','target']) {
     for (const [file,label] of presets[key]) $(key).add(new Option(label,file));
     $(key).add(new Option('本地文件 · ICC / ICM',''));
     $(key).onchange=()=>{$(key+'File').hidden=!!$(key).value;};
   }
-  $('source').value='sRGB_v4_ICC_preference.icc';
-  $('target').value='Coated_Fogra39L_VIGC_300.icc';
+  for (const key of ['source','target','intent','fmt']) {
+    $(key).value=String(presets.defaults[key]);
+    if (!$(key).value) throw Error('网页版暂不支持当前默认设置：'+key);
+  }
+  $('dither').checked=presets.defaults.dither;
   ready=true;
   draw();
-} catch { status('读取预设失败，请联网刷新页面。',true); }
+} catch (err) {
+  warm?.terminate();
+  warm=null;
+  status('无法读取工具设置：'+err.message,true);
+}
