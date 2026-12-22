@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="直接在浏览器批量将 RGB 图片转换为 CMYK TIFF 或 JPG。支持印厂 ICC 文件和分色对比，无需安装 Python，图片不上传。">
+<title>在线转色 · RGB → CMYK Studio</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./studio.css">
+</head>
+<body>
+<header><a class="brand" href="../"><i></i> RGB → CMYK Studio</a><a href="../#samples">分色示例</a><a href="https://github.com/saya-k/RGB_to_CMYK_Tool">GitHub ↗</a></header>
+<main>
+<div class="intro"><div><small>PRINT TOOLS &nbsp; / &nbsp; ICC COLOR</small><h1>RGB <span>→</span> CMYK</h1></div>
+<p>无需安装 Python。图片和自定义 ICC 只在当前浏览器处理，不上传。<br>首次转换会下载约 15 MB 运行组件及所选预设，请保持页面打开。</p></div>
+<div class="layout">
+<section class="panel">
+<h2><em>01</em> 选择原稿 <button id="clear" disabled>清空</button></h2>
+<label id="drop">
+<input id="files" type="file" multiple accept=".png,.jpg,.jpeg,.tif,.tiff,.webp">
+<b aria-hidden="true">＋</b><strong>拖入图片，或点击选择</strong>
+<span>PNG · JPG · TIFF · WebP</span>
+</label>
+<p class="hint">每批最多 20 张。单张 ≤ 64 MiB，放大后不超过 2400 万像素。大图建议使用<a href="../#start">桌面版</a>。</p>
+<div id="queue"></div>
+</section>
+<section class="panel">
+<h2><em>02</em> 印刷设置</h2>
+<fieldset id="controls" disabled>
+<label>源 RGB 配置<select id="source"></select></label>
+<input id="sourceFile" type="file" accept=".icc,.icm" aria-label="源 RGB 文件" hidden>
+<label>目标 CMYK 配置<select id="target"></select></label>
+<input id="targetFile" type="file" accept=".icc,.icm" aria-label="目标 CMYK 文件" hidden>
+<div class="row">
+<label>渲染意图<select id="intent"><option value="1">相对比色</option><option value="0">感知</option><option value="2">饱和度</option><option value="3">绝对比色</option></select></label>
+<label>输出尺寸<select id="scale"><option value="1">原尺寸</option><option value="2">放大 2 倍</option><option value="4">放大 4 倍</option></select></label>
+</div>
+<label>输出格式<select id="fmt"><option value="tiff">TIFF · CMYK 无损 / LZW</option><option value="jpg">JPG · CMYK 有损 / 质量 95</option><option value="png">PNG · 仅 RGB，不用于 CMYK 交付</option></select></label>
+<label class="check"><input id="dither" type="checkbox" checked> 启用抖动，减轻渐变色带</label>
+<p class="hint">抖动会加入细微随机噪声。和桌面版逐像素对照时，请两边都关闭抖动，使用相同 ICC、渲染意图和尺寸。</p>
+</fieldset>
+<button id="run" class="primary" disabled>开始转换 →</button>
+<p id="status" role="status">正在读取预设…</p>
+</section>
+</div>
+<section class="panel results" id="results" hidden>
+<h2><em>03</em> 核对与下载</h2>
+<p id="settings"></p>
+<p class="hint">左侧为原稿，右侧为 CMYK 回转预览。屏幕预览不代替印厂打样。关闭或刷新页面前，请下载所需文件。</p>
+<div class="actions" id="actions"></div><div id="list"></div>
+</section>
+<details><summary>怎样保持和桌面版一致？</summary>
+<p>请按原稿实际色彩空间选择源配置，工具不会自动改用图片内嵌的 RGB 配置。透明区域按白底合成。印厂提供了 ICC 时，在目标配置中选择「本地文件」。TIFF 和 JPG 会嵌入目标 ICC，PNG 仅输出 RGB。已是 CMYK 的图片会跳过。</p>
+<p>两个版本共用转换代码，使用 Little CMS 分色。不同编解码器、版本和随机抖动可能影响个别像素。重要稿件建议先关闭抖动，导出无损 TIFF 对照。网页版不写入原稿目录；需要自动备份或超大批次时可用桌面版。</p>
+</details>
+</main>
+<footer>RGB → CMYK Studio <a href="./NOTICE.txt">组件与许可</a><a href="../">使用指南 ↗</a></footer>
+<script type="module" src="./studio.mjs"></script>
+</body>
+</html>

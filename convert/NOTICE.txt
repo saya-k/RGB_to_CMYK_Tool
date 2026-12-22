@@ -1,0 +1,32 @@
+RGB → CMYK Studio / browser engine
+
+The browser downloads static code and the selected preset files from this site.
+Local artwork and custom profiles are processed in a dedicated Web Worker.
+Production entry point: ./index.html (serve the repository root, not just this folder).
+The browser imports ../src/convert_rgb_to_cmyk.py. The adapter supplies in-memory
+Little CMS transforms because the bundled Pillow does not include _imagingcms.
+No generic mathematical CMYK fallback is used for an invalid profile.
+
+Sources, versions and license notices
+--------------------------------------
+Pyodide 314.0.8 (MPL 2.0) / CPython 3.14 / Pillow 12.2.0
+https://github.com/pyodide/pyodide/tree/314.0.8
+https://www.npmjs.com/package/pyodide/v/314.0.8
+https://github.com/python/cpython/tree/3.14
+https://github.com/python-pillow/Pillow/tree/12.2.0
+runtime/Pyodide-LICENSE.txt, runtime/Python-LICENSE.txt, runtime/Pillow-LICENSE.txt
+The Pillow wheel is from https://cdn.jsdelivr.net/pyodide/v314.0.8/full/
+with the digest listed in runtime/pyodide-lock.json.
+
+Little CMS 2.19.1, Copyright Marti Maria Saguer. See LittleCMS-LICENSE.txt.
+https://github.com/mm2/Little-CMS/tree/21c582a594fe5279f90c0b93437c398f93bf62b0
+To rebuild color.wasm, check out that commit as Little-CMS and run with Zig 0.14.1:
+zig cc -target wasm32-wasi -mexec-model=reactor -O3 -g0 -Wl,--strip-all -ffp-contract=off -DCMS_NO_PTHREADS -I Little-CMS/include Little-CMS/src/*.c bridge.c -Wl,-z,stack-size=1048576 -o color.wasm
+
+JPEG decoder from @jsquash/jpeg 1.6.0, codec/dec/mozjpeg_dec.{js,wasm}
+https://www.npmjs.com/package/@jsquash/jpeg/v/1.6.0
+The JS file is served with the .mjs extension. See runtime/jsquash-LICENSE.txt,
+runtime/mozjpeg-LICENSE.txt and runtime/README.ijg.txt.
+This software is based in part on the work of the Independent JPEG Group.
+
+ICC profiles remain subject to their respective terms. See ../profiles/.

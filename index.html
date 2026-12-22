@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RGB → CMYK Studio · 印前批量转色工具</title>
-<meta name="description" content="用交互色样比较两套 ICC 分色结果。下载本地工具，批量导出 CMYK TIFF、JPG、对比预览及 CSV 报告。">
+<meta name="description" content="用交互色样比较两套 ICC 分色结果。无需安装 Python，直接在浏览器批量导出 CMYK TIFF、JPG、对比预览及 CSV 报告。">
 <style>
 :root{--ink:#101828;--line:#d8dbdf;--sub:#515b69;--blue:#164eda;--paper:#f5f5f1;--mono:ui-monospace,Consolas,monospace}
 *{box-sizing:border-box}
@@ -76,9 +76,9 @@ footer{padding:22px 0 34px;border-top:1px solid var(--line);font-size:13px;gap:1
 <div class="eyebrow">PRINT TOOLS &nbsp; / &nbsp; ICC COLOR</div>
 <h1>RGB<span>→</span><br>CMYK</h1>
 <h2>批量转色，逐张核对。</h2>
-<p>在本机浏览器里拖入设计稿，选择印厂的 ICC 配置，导出 CMYK TIFF 或 JPG。每张图都有对比预览，整批结果汇入一份 CSV 报告。</p>
-<div class="links"><a class="btn" href="https://github.com/saya-k/RGB_to_CMYK_Tool/archive/refs/heads/main.zip">下载工具 ZIP &nbsp; ↓</a><a href="#start">查看启动步骤</a></div>
-<div class="note">Python 3.10+ &nbsp;·&nbsp; Pillow 10+ &nbsp;·&nbsp; 需下载后在本机运行</div>
+<p>拖入设计稿，选择印厂的 ICC 配置，导出 CMYK TIFF 或 JPG。对照原稿检查颜色，下载整批成品和 CSV 报告。</p>
+<div class="links"><a class="btn" href="./convert/">在线转换 &nbsp; →</a><a href="https://github.com/saya-k/RGB_to_CMYK_Tool/archive/refs/heads/main.zip">下载桌面版 ZIP &nbsp; ↓</a></div>
+<div class="note">网页版无需安装 Python &nbsp;·&nbsp; 在浏览器处理，原稿不上传</div>
 </div>
 <section id="samples" aria-labelledby="sampletitle">
 <div class="line"><h3 id="sampletitle">ICC 分色对照</h3><span class="eyebrow">01 / 06</span></div>
@@ -108,11 +108,11 @@ footer{padding:22px 0 34px;border-top:1px solid var(--line);font-size:13px;gap:1
 <section id="start" class="guide">
 <h2>从第一张试稿开始</h2>
 <div class="steps">
-<div><h3><b>01</b>启动本机工具</h3><p>安装 <a href="https://www.python.org/downloads/">Python</a> 并解压 ZIP。在 Windows 双击 <code>打开网页转换CMYK.bat</code>。首次运行可能需要联网安装 Pillow。</p></div>
-<div><h3><b>02</b>匹配印刷条件</h3><p>拖入一张代表稿，指定源 RGB 配置。选择目标 CMYK 预设，或在 <strong>Custom Profile</strong> 载入印厂的 ICC 文件。</p></div>
-<div><h3><b>03</b>导出并核对</h3><p>选择 TIFF 或 JPG，点击 <strong>Convert RGB to CMYK</strong>。先检查 ICC 信息和预览，再批量处理。PNG 仅输出 RGB。</p></div>
+<div><h3><b>01</b>打开转换器</h3><p>进入<a href="./convert/">在线转换器</a>，选择或拖入原稿。首次转换需下载运行组件和所选配置，请保持页面打开。</p></div>
+<div><h3><b>02</b>匹配印刷条件</h3><p>按原稿选择源 RGB 配置，选择目标 CMYK 预设，或用「本地文件」载入印厂的 ICC。</p></div>
+<div><h3><b>03</b>导出并核对</h3><p>选择 TIFF 或 JPG，点击转换。检查对比预览和高饱和色提示，下载成品。PNG 仅输出 RGB。</p></div>
 </div>
-<details><summary>用命令行启动</summary><p>在解压后的项目根目录运行：</p><pre><code>python -m pip install -r requirements.txt
+<details><summary>桌面版 · 大图与自动备份</summary><p>安装 <a href="https://www.python.org/downloads/">Python 3.10+</a> 并解压桌面版 ZIP。在 Windows 双击 <code>打开网页转换CMYK.bat</code>，或在解压后的项目根目录运行：</p><pre><code>python -m pip install -r requirements.txt
 python src/web_app.py</code></pre><p>打开终端打印的本机地址。关闭服务请按 Ctrl+C。</p></details>
 </section>
 </main>

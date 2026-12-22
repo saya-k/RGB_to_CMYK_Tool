@@ -1,7 +1,7 @@
 <h1 align="center">RGB → CMYK Studio</h1>
 
 <p align="center">
-  <strong>为印前设计准备的本地批量转色工具</strong><br>
+  <strong>印前批量转色 · 网页直接使用，原稿不上传</strong><br>
   Batch-convert RGB artwork with ICC profiles, compare previews and export CMYK files locally.
 </p>
 
@@ -13,16 +13,17 @@
 </p>
 
 <p align="center">
+  <a href="https://saya-k.github.io/RGB_to_CMYK_Tool/convert/"><strong>在线转换 →</strong></a> ·
   <a href="https://saya-k.github.io/RGB_to_CMYK_Tool/"><strong>交互色样</strong></a> ·
-  <a href="https://github.com/saya-k/RGB_to_CMYK_Tool/archive/refs/heads/main.zip"><strong>下载 ZIP</strong></a> ·
+  <a href="https://github.com/saya-k/RGB_to_CMYK_Tool/archive/refs/heads/main.zip"><strong>下载桌面版</strong></a> ·
   <a href="./README_使用说明.md">中文指南</a> ·
   <a href="./README.en.md">English</a> ·
   <a href="https://github.com/saya-k/RGB_to_CMYK_Tool/issues">反馈问题</a>
 </p>
 
-把一批包装图、插画或产品照片拖到本机浏览器，选好源 RGB 和印厂提供的 CMYK 配置。工具会为每张图保存原稿备份、导出文件和左右对比图，并用一份 CSV 标出需要复核的高饱和颜色。
+把一批包装图、插画或产品照片拖到本机浏览器，选好源 RGB 和印厂提供的 CMYK 配置。工具会为每张图提供下载和左右对比预览，并用一份 CSV 标出需要复核的高饱和颜色。
 
-**网页展示色样，本机处理文件。** 下载项目后用 Python 启动，无需把生产稿件发送到线上服务。
+**[打开网页版](https://saya-k.github.io/RGB_to_CMYK_Tool/convert/)**，无需安装 Python。浏览器加载运行组件和所选 ICC，在本机完成转换。大图、自动备份和文件夹输出请使用桌面版。
 
 ## 同一块深蓝，为什么会有两组墨量？
 
@@ -37,14 +38,22 @@
 
 ## 快速开始
 
-### Windows
+### 网页版 · 免安装
+
+1. [选择图片](https://saya-k.github.io/RGB_to_CMYK_Tool/convert/)，指定源 RGB 和目标 CMYK。支持 13 个 RGB、30 个四通道 CMYK 预设，也可选本地 ICC / ICM。
+2. 推荐导出 TIFF。每批最多 20 张，单张 ≤ 64 MiB，输出 ≤ 2400 万像素。首次使用会加载约 15 MB 组件及所选预设。
+3. 核对左右预览，逐张下载或打包下载，另存 CSV。整批成品超过 128 MiB 时请逐张下载。刷新页面前请保存结果。
+
+网页版复用桌面版的转换代码，以 Little CMS 完成分色。**精确对照**请两边使用相同配置、渲染意图和尺寸，关闭随机抖动，比较无损 TIFF 的通道值。不同版本的编解码器也可能造成差异。详见[组件与构建说明](./convert/NOTICE.txt)。
+
+### Windows 桌面版
 
 1. 安装 [Python 3.10 或更新版本](https://www.python.org/downloads/windows/)，启用 **Add Python to PATH**。
 2. [下载项目](https://github.com/saya-k/RGB_to_CMYK_Tool/archive/refs/heads/main.zip)，解压到可写目录，双击 **打开网页转换CMYK.bat**。缺少 Pillow 时，脚本会尝试联网安装。
 3. 浏览器打开后，拖入图片，确认 **Source RGB Profile** 和 **ICC Profile**。有印厂配置时，选择 **Custom Profile** 并载入 `.icc` 或 `.icm`。
 4. 选择 **TIFF** 或 **JPG**，点击 **Convert RGB to CMYK**。打开 `CMYK_Output` 查看文件。
 
-### 命令行
+### 桌面版命令行
 
 在解压后的项目根目录运行，建议使用独立的 Python 环境：
 
@@ -57,7 +66,7 @@ python src/web_app.py
 
 ## 输入与交付
 
-支持批量选择 JPG、JPEG、PNG、TIFF、TIF 和 WebP。透明区域将合成到白底，原稿另存备份。
+支持批量选择 JPG、JPEG、PNG、TIFF、TIF 和 WebP。透明区域将合成到白底，桌面版会另存原稿备份。
 
 | 格式 | 输出色彩模式 | 用途 |
 | :--- | :--- | :--- |
@@ -67,7 +76,7 @@ python src/web_app.py
 
 成功使用目标 ICC 时，工具会将该配置嵌入 TIFF 和 JPG。若结果提示使用了通用转换，先核对 ICC 文件，再决定是否交付。
 
-## 查看结果
+## 桌面版输出目录
 
 | 位置 | 内容 |
 | :--- | :--- |

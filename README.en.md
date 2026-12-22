@@ -2,9 +2,15 @@
 
 **Local, ICC-based batch conversion for print designers.** Use a browser interface on your own computer to convert artwork, compare previews and review a batch report.
 
-[Interactive swatches](https://saya-k.github.io/RGB_to_CMYK_Tool/) · [Download ZIP](https://github.com/saya-k/RGB_to_CMYK_Tool/archive/refs/heads/main.zip) · [简体中文](./README.md)
+[**Convert in browser →**](https://saya-k.github.io/RGB_to_CMYK_Tool/convert/) · [Interactive swatches](https://saya-k.github.io/RGB_to_CMYK_Tool/) · [Download ZIP](https://github.com/saya-k/RGB_to_CMYK_Tool/archive/refs/heads/main.zip) · [简体中文](./README.md)
 
-## Run locally
+## Browser edition
+
+No installation required. Select artwork and the source and destination profiles, then download CMYK TIFF or JPEG files and a CSV report. Your artwork and custom ICC files stay in the browser. Limit: 20 files per batch, 64 MiB per file and 24 megapixels per output. Save results before closing the tab.
+
+Both editions use the same image-processing code and Little CMS. For pixel comparisons, use the same profiles, size and intent, disable randomized dithering, and compare decoded TIFF pixels. Codec versions can also affect output.
+
+## Desktop edition
 
 Install Python 3.10 or newer and extract the project into a writable folder. From the project root, run:
 
@@ -33,9 +39,9 @@ Here are the measured channel percentages for RGB `#101828` using sRGB v4 ICC Pr
 | Coated Fogra39L 300% | 74.9% | 56.9% | 27.8% | 86.7% |
 | Coated Fogra39L 260% | 72.2% | 53.7% | 23.9% | 87.5% |
 
-The percentages in the profile names describe ink limits, not the ink coverage of every swatch. The [online guide](https://saya-k.github.io/RGB_to_CMYK_Tool/#samples) uses measured examples, not a hosted file converter.
+The percentages in the profile names describe ink limits, not the ink coverage of every swatch. The [online guide](https://saya-k.github.io/RGB_to_CMYK_Tool/#samples) shows measured examples.
 
-## Output and review
+## Desktop output and review
 
 - `CMYK_Output/` — converted files. TIFF is the default.
 - `Preview_Report/` — original RGB and CMYK preview side by side.
